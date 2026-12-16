@@ -1,0 +1,124 @@
+{
+  "keys": {},
+  "wallets": {
+    "guest@nexus.com": [
+      {
+        "symbol": "USDT",
+        "total": 10000,
+        "available": 9159,
+        "inOrder": 841
+      },
+      {
+        "symbol": "BTC",
+        "total": 0.05,
+        "available": 0.05,
+        "inOrder": 0
+      },
+      {
+        "symbol": "ETH",
+        "total": 1.5,
+        "available": 1.5,
+        "inOrder": 0
+      },
+      {
+        "symbol": "BNB",
+        "total": 10,
+        "available": 10,
+        "inOrder": 0
+      }
+    ],
+    "test@nexus.com": [
+      {
+        "symbol": "USDT",
+        "total": 10000,
+        "available": 9350,
+        "inOrder": 650
+      },
+      {
+        "symbol": "BTC",
+        "total": 0.05,
+        "available": 0.05,
+        "inOrder": 0
+      },
+      {
+        "symbol": "ETH",
+        "total": 1.5,
+        "available": 1.5,
+        "inOrder": 0
+      },
+      {
+        "symbol": "BNB",
+        "total": 10,
+        "available": 10,
+        "inOrder": 0
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "nexus-2fzcguz",
+      "userId": "guest@nexus.com",
+      "date": "2026-10-14 12:51:25",
+      "pair": "BTC/USDT",
+      "type": "Post-Only",
+      "side": "Buy",
+      "price": 84100,
+      "amount": 0.01,
+      "filled": "0.00%",
+      "total": 841,
+      "status": "Open"
+    },
+    {
+      "id": "nexus-gp2ksnf",
+      "userId": "test@nexus.com",
+      "date": "2026-09-09 19:58:26",
+      "pair": "BTC/USDT",
+      "type": "Limit",
+      "side": "Buy",
+      "price": 65000,
+      "amount": 0.01,
+      "filled": "0.00%",
+      "total": 650,
+      "status": "Open"
+    },
+    {
+      "id": "mock-1",
+      "userId": "guest@nexus.com",
+      "date": "2026-05-22 14:30:00",
+      "pair": "BTC/USDT",
+      "type": "Limit",
+      "side": "Buy",
+      "price": 62500,
+      "amount": 0.05,
+      "filled": "0.00%",
+      "total": 3125,
+      "status": "Open"
+    },
+    {
+      "id": "mock-2",
+      "userId": "guest@nexus.com",
+      "date": "2026-05-22 12:15:22",
+      "pair": "ETH/USDT",
+      "type": "Limit",
+      "side": "Sell",
+      "price": 3450,
+      "amount": 2.5,
+      "filled": "12.50%",
+      "total": 8625,
+      "status": "Open"
+    }
+  ],
+  "trades": [
+    {
+      "id": "trade-1",
+      "userId": "guest@nexus.com",
+      "date": "2026-05-21 10:20:05",
+      "pair": "BNB/USDT",
+      "side": "Buy",
+      "price": 580.2,
+      "amount": 5,
+      "fee": "0.0075 BNB",
+      "total": 2901
+    }
+  ]
+}

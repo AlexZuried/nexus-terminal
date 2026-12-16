@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Terminal",
+  "description": "An institutional-grade cryptocurrency terminal featuring real-time Depth of Market (DOM) ladder, pre-trade risk engine, low-latency smart order routing, and advanced volume profile order flow analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

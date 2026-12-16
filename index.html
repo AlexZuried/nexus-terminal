@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Terminal</title>
+    <meta name="description" content="An institutional-grade cryptocurrency terminal featuring real-time Depth of Market (DOM) ladder, pre-trade risk engine, low-latency smart order routing, and advanced volume profile order flow analysis." />
+    <meta property="og:title" content="Nexus Terminal" />
+    <meta property="og:description" content="An institutional-grade cryptocurrency terminal featuring real-time Depth of Market (DOM) ladder, pre-trade risk engine, low-latency smart order routing, and advanced volume profile order flow analysis." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              surface: {
+                primary: 'var(--bg-primary, #0b0e11)',
+                elevated: 'var(--bg-elevated, #12161c)',
+                card: 'var(--bg-card, #161b22)',
+                subtle: 'var(--bg-subtle, #1d232c)'
+              },
+              line: {
+                DEFAULT: 'var(--border-color, #272e3a)',
+                subtle: 'var(--border-subtle, #1c222b)'
+              },
+              ink: {
+                primary: 'var(--text-primary, #f0f3f7)',
+                secondary: 'var(--text-secondary, #c2cad6)',
+                muted: 'var(--text-muted, #949eae)'
+              },
+              accent: {
+                DEFAULT: 'var(--accent-color, #fcd535)',
+                soft: 'var(--accent-soft, rgba(252, 213, 53, 0.12))'
+              },
+              binance: {
+                bg: 'var(--bg-primary, #0b0e11)',
+                card: 'var(--bg-card, #161b22)',
+                green: '#16a34a',
+                red: '#dc2626',
+                text: 'var(--text-primary, #f0f3f7)',
+                muted: 'var(--text-muted, #949eae)',
+                border: 'var(--border-color, #272e3a)',
+                yellow: 'var(--accent-color, #fcd535)'
+              }
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root, [data-theme="BINANCE_DARK"] {
+        --bg-primary: #0b0e11;
+        --bg-elevated: #11151b;
+        --bg-card: #161b22;
+        --bg-subtle: #1d232c;
+        --border-color: #272e3a;
+        --border-subtle: #1c222b;
+        --accent-color: #fcd535;
+        --accent-soft: rgba(252, 213, 53, 0.12);
+        --text-primary: #f0f3f7;
+        --text-secondary: #c2cad6;
+        --text-muted: #949eae;
+      }
+      [data-theme="OLED_BLACK"] {
+        --bg-primary: #000000;
+        --bg-elevated: #08090b;
+        --bg-card: #0e1014;
+        --bg-subtle: #16191f;
+        --border-color: #22262e;
+        --border-subtle: #161920;
+        --accent-color: #22d3ee;
+        --accent-soft: rgba(34, 211, 238, 0.12);
+        --text-primary: #ffffff;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+      }
+      [data-theme="MIDNIGHT_NAVY"] {
+        --bg-primary: #090e1a;
+        --bg-elevated: #0f1626;
+        --bg-card: #131c2e;
+        --bg-subtle: #1a253b;
+        --border-color: #26334d;
+        --border-subtle: #1b263b;
+        --accent-color: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+      }
+      [data-theme="BLOOMBERG_AMBER"] {
+        --bg-primary: #0c0c0c;
+        --bg-elevated: #121212;
+        --bg-card: #171717;
+        --bg-subtle: #202020;
+        --border-color: #2c2c2c;
+        --border-subtle: #1f1f1f;
+        --accent-color: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --text-primary: #faf6eb;
+        --text-secondary: #d6cfc2;
+        --text-muted: #a39e93;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        background-color: var(--bg-primary, #0b0e11);
+        color: var(--text-primary, #f0f3f7);
+        font-family: 'DM Sans', system-ui, sans-serif;
+        letter-spacing: 0.005em;
+        transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        text-wrap: balance;
+      }
+
+      .font-mono, table, td, th, .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Accessible keyboard focus indicator */
+      :focus-visible {
+        outline: 2px solid var(--accent-color, #fcd535);
+        outline-offset: 2px;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-color, #272e3a);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted, #949eae);
+      }
+
+      /* Nexus Line Formation Loader */
+      .nexus-loader {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nexus-line {
+        position: absolute;
+        background-color: var(--accent-color, #fcd535);
+        border-radius: 2px;
+        opacity: 0.85;
+      }
+
+      .nl-1 { top: 15px; left: 15px; width: 0; height: 4px; animation: form-square-top 2s ease-in-out infinite; }
+      .nl-2 { top: 15px; right: 15px; width: 4px; height: 0; animation: form-square-right 2s ease-in-out infinite 0.5s; }
+      .nl-3 { bottom: 15px; right: 15px; width: 0; height: 4px; animation: form-square-bottom 2s ease-in-out infinite 1s; }
+      .nl-4 { bottom: 15px; left: 15px; width: 4px; height: 0; animation: form-square-left 2s ease-in-out infinite 1.5s; }
+
+      @keyframes form-square-top {
+        0% { width: 0; opacity: 0; }
+        20% { width: 30px; opacity: 1; }
+        80% { width: 30px; opacity: 1; }
+        100% { width: 0; left: 45px; opacity: 0; }
+      }
+      @keyframes form-square-right {
+        0% { height: 0; opacity: 0; }
+        20% { height: 30px; opacity: 1; }
+        80% { height: 30px; opacity: 1; }
+        100% { height: 0; top: 45px; opacity: 0; }
+      }
+      @keyframes form-square-bottom {
+        0% { width: 0; opacity: 0; }
+        20% { width: 30px; opacity: 1; }
+        80% { width: 30px; opacity: 1; }
+        100% { width: 0; right: 45px; opacity: 0; }
+      }
+      @keyframes form-square-left {
+        0% { height: 0; opacity: 0; }
+        20% { height: 30px; opacity: 1; }
+        80% { height: 30px; opacity: 1; }
+        100% { height: 0; bottom: 45px; opacity: 0; }
+      }
+
+      .nexus-core {
+        width: 8px;
+        height: 8px;
+        background-color: var(--text-primary, #f0f3f7);
+        border-radius: 50%;
+        animation: pulse-core 2s ease-in-out infinite;
+        z-index: 10;
+      }
+
+      @keyframes pulse-core {
+        0%, 100% { transform: scale(0.5); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 1; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .animate-fadeIn {
+        animation: fadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes drawerSlideIn {
+        from { opacity: 0; transform: translateX(-16px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+
+      .animate-drawerSlideIn {
+        animation: drawerSlideIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes skeletonShimmer {
+        0%, 100% { opacity: 0.42; }
+        50% { opacity: 0.82; }
+      }
+
+      .skeleton-shimmer {
+        animation: skeletonShimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        will-change: opacity;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
